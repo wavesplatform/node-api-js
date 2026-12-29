@@ -1,11 +1,15 @@
 overrides:
   test-exclude: ^8.0.0
-  glob: ^13.0.6
+  glob: ^14.0.6
+  'minimatch@10': ^11.0.8
   flatted: ^3.4.2
 allowBuilds:
+  '@parcel/watcher': false
   cpu-features: false
   protobufjs: false
   ssh2: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - '@waves/waves-transactions@5.0.0'
+  - '@waves/waves-transactions@5.1.1'
+  - '@waves/ts-lib-crypto@1.6.1'
+  - node-forge@1.6.0

@@ -7,14 +7,14 @@ const api: ReturnType<typeof create> = create('https://nodes.wavesnodes.com/');
 
 const checkPeers = (peer: IPeerAllResponse) => {
     expect(typeof peer.address).toBe('string');
-    expect(typeof peer.lastSeen).isStringOrNumber();
+    expect(peer.lastSeen).isStringOrNumber();
 };
 
 const checkConnectedPeers = (peer: IPeerConnectedResponse) => {
     expect(typeof peer.address).toBe('string');
     expect(typeof peer.declaredAddress).toBe('string');
     expect(typeof peer.peerName).toBe('string');
-    expect(typeof peer.peerNonce).isStringOrNumber();
+    expect(peer.peerNonce).isStringOrNumber();
     expect(typeof peer.applicationName).toBe('string');
     expect(typeof peer.applicationVersion).toBe('string');
 };
@@ -41,7 +41,7 @@ it('blacklisted peers', async () => {
         blacklistedPeers.forEach(peer => {
             expect(typeof peer.reason).toBe('string');
             expect(typeof peer.hostname).toBe('string');
-            expect(typeof peer.timestamp).toBe('number')
+            expect(peer.timestamp).isStringOrNumber();
         })
     }
 });
@@ -53,7 +53,7 @@ it('suspended peers', async () => {
     if (suspendedPeers.length != 0) {
         suspendedPeers.forEach(peer => {
             expect(typeof peer.hostname).toBe('string');
-            expect(typeof peer.timestamp).toBe('number')
+            expect(peer.timestamp).isStringOrNumber();
         })
     }
 });

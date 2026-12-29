@@ -5,7 +5,7 @@ import path from 'path';
 import os from 'os';
 import { writeState } from './setup/write';
 
-const NODE_IMAGE = 'wavesplatform/waves-private-node';
+const NODE_IMAGE = 'wavesplatform/waves-private-node:v1.7.0';
 const HOST_PORT = 6869;
 const CONTAINER_PORT = 6869;
 
