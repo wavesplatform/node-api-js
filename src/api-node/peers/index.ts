@@ -83,5 +83,5 @@ export interface IBlackPeer extends  ISuspendedPeer {
 
 export interface ISuspendedPeer {
     hostname: string;
-    timestamp: number;
+    timestamp: TLong;
 }

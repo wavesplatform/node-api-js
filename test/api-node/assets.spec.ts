@@ -1,5 +1,6 @@
 import { NODE_URL, STATE } from '../_state';
 import { create } from '../../src';
+import waitHeight from '../../src/tools/blocks/waitHeight';
 import {TAssetBalance, TAssetDetails, TErrorResponse} from '../../src/api-node/assets';
 import { TLong } from '../../src/interface';
 import { isNullableStringOrNumber, isNullableString, isStringOrNumber } from  '../extendedMatcher'
@@ -97,12 +98,13 @@ it('details string, long as string', async () => {
 });
 
 it('Asset distribution', async () => {
-    const { height } = await api.blocks.fetchHeight();
-    const info = await api.assets.fetchAssetDistribution(STATE.ASSETS.BTC.id, height-1, 500);
+    // The distribution endpoint requires a past height that includes the setup transfers.
+    const { height } = await waitHeight(NODE_URL);
+    const info = await api.assets.fetchAssetDistribution(STATE.ASSETS.BTC.id, height - 1, 500);
     expect(typeof info.hasNext).toBe('boolean');
     expect(typeof info.lastItem).toBe('string');
     expect(info.items).toBeInstanceOf(Object);
-});
+}, 30000);
 
 
 
